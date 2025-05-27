@@ -51,20 +51,43 @@ Mitigation:
 ***
 ### AO4:2021 Insecure Design
 
+This is a vulnerability related to how flaws in development can lead to vulnerabilities that an attacker can exploit. Developers, quality auditors and the security teams should adhere to best design practices so that the vulnerabilities are not released with the product. 
 
-### ***
+For example, an application may not limit the number of login attempts needed, which would make it vulnerable to a brute force attack. 
+
+Mitigation:
+- Using a secure development lifecycle AND SECURE CODING PRACTICES
+- Applying the defense in depth principle which establishes multiple layers of security
+
+***
 ### AO5:2021 Security Misconfiguration
 
+Sort of what the name says, the application might be vulnerable if settings are not configured properly. Perhaps, features shouldn't be installed or enabled or default accounts and their passwords are unchanged. 
 
-### ***
+For example, a company may onboard a new laptop or server, and it may come with a lot of sample applications. These applications are known to have security vulnerabilities. An attacker could exploit the vulnerabilities and gain access to data that the application can also access. 
+
+Mitigation:
+- Ensuring access controls are strong and restrictive
+- Centralise configuration management, perhaps using Active Directory
+- Regularly audit systems
+
+***
 ### AO6:2021 Vulnerable and Outdated Components
 
+Again, as the name says, if a component is not up to date or no longer supported, it may mean the application is at a high risk of an attack. A company may not be aware that their applications are not up to date. 
 
-### ***
+For example, in 2019, a website belonging to the Australian government was hacked due to a vulnerability in a PHP library called SimplePie. This vulnerability was known and an update had been released, however it had not been patched. 
+
+Mitigation:
+- Regularly monitoring and checking for security updates for all components, and applying these patches as soon as they are released
+- Create and implement a robust process for updating and patching components
+- Maintain a software inventory, which includes a comprehensive list of all the components, including their dependencies and versions
+
+***
 ### AO7:2021 Identification and Authentication Failures
+This type of vulnerability occurs when a system fails to correctly verify a user's identity. An attacker can exploit this flaw to access data that they shouldn't be able to access, typically by posing as another user. 
 
-
-### ***
+***
 ### AO8:2021 Software and Data Integrity Failures
 
 
@@ -76,4 +99,4 @@ Mitigation:
 ### A10:2021 Server Side Request Forgery
 
 
-### ***
+***
