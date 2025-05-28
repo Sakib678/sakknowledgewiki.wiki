@@ -20,6 +20,11 @@ Tools one could use to exploit this:
 - Burp Suite
 - OWASP ZAP
 
+TryHackMe room: https://tryhackme.com/room/owaspbrokenaccesscontrol
+
+Summary:
+This is a low risk attack, if access control is set correctly. If an account is breached, but it is an account with limited access, it limits the attacker, unless they are able to escalate privileges. It is essential to ensure that access levels are completely locked down. The impact of this attack is huge as if an attacker is able to escalate privileges vertically, after gaining initial access, it can lead to considerable data exfiltration. 
+
 ***
 ### AO2:2021 Cryptographic Failures
 
@@ -123,11 +128,21 @@ Mitigation:
 - Use real time automated monitoring systems to detect security incidents.
 
 
-
-
 ***
 ### A10:2021 Server Side Request Forgery
 
+A Server Side Request Forgery attack occurs when an attacker tricks the server into making requests on behalf of the attacker. These requests are made from the server, which is more dangerous than a client-side request as a server can have a lot more privileges and a higher access level. This can lead to an attacker exploiting or gaining access to an internal system, extracting sensitive data or conducting further attacks. 
+
+For example, in 2020, a vulnerability in GitHub's repository mirroring feature allowed attackers to send internal requests. 
+
+Mitigation/Prevention Strategies:
+
+- Validate and sanitise all input from a user
+- Segment the network and ensure web servers cannot directly access other internal services, unless it is through secured and checked channels. 
+- Comprehensively log all server side requests 
+- Apply the principle of least privilege 
 
 ***
 ### Summary:
+
+In
