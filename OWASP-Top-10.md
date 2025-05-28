@@ -6,6 +6,14 @@
 ***
 ### AO1:2021 Broken Access Control 
 
+Access Control is a security feature that can control which users are allowed to access certain features.  Access Control can be split into 4 types:
+
+Discretionary Access Control: The administrator or resource owner determines who is allowed to access a resource and what actions they are allowed to perform.
+Mandatory Access Control: Access is determined by a defined set of rules. Only those with a particular clearance can access certain areas. The rules are enforced by the system.
+Role Based Access Control: Users are assigned access levels based on the level of access needed for their job responsibilities. Typically used within an enterprise system. 
+Attribute Based Access Control: Access to resources is determined by attributes such as user role, time of day, location and device. 
+
+
 Broken Access Control is a type of vulnerability where a user is able to access a resource or carry out an action that they shouldn't have access to. 
 In CVE-2025-48741, users are able to access log and alert files, even if the user does not have permission to do this, via a specific API endpoint. 
 
@@ -21,6 +29,8 @@ Tools one could use to exploit this:
 - OWASP ZAP
 
 TryHackMe room: https://tryhackme.com/room/owaspbrokenaccesscontrol
+
+Room Writeup:
 
 Summary:
 This is a low risk attack, if access control is set correctly. If an account is breached, but it is an account with limited access, it limits the attacker, unless they are able to escalate privileges. It is essential to ensure that access levels are completely locked down. The impact of this attack is huge as if an attacker is able to escalate privileges vertically, after gaining initial access, it can lead to considerable data exfiltration. 
