@@ -13,7 +13,7 @@ This type of vulnerability can be discovered by manipulating a URL to bypass acc
 
 Mitigation:
  - Deny access by default unless it is a public resource
- - A user should be given the minimum level of access necessary for a user to perform      their function
+ - A user should be given the minimum level of access necessary for a user to perform their function
  - Regularly and comprehensively auditing access controls, analysing possible gaps in security that an attacker could exploit. 
 
 Tools one could use to exploit this:
@@ -87,16 +87,47 @@ Mitigation:
 ### AO7:2021 Identification and Authentication Failures
 This type of vulnerability occurs when a system fails to correctly verify a user's identity. An attacker can exploit this flaw to access data that they shouldn't be able to access, typically by posing as another user. 
 
+For example, an application could allow (by accident) a brute force attack, allowing an attacker to try every password and pose as an authenticated user. It could also expose a session identifier in the URL, allowing an attacker to hijack the session. 
+
+Mitigation:
+- Implement multi-factor authentication to prevent brute force and other attacks. 
+- Do not deploy applications with default credentials and definitely do not hard code these
+- Ensure passwords are complex
+- Limit login attempts
+- Use a secure server-side session manager that generates a NEW random session ID. 
+
 ***
 ### AO8:2021 Software and Data Integrity Failures
 
+A modern application is typically built using libraries from official sources and some unknown repositories. If a repository is compromised, it can allow an attacker to introduce malicious files or code into the software cycle, allowing them to run malicious programs on the application server. 
 
-### ***
+One of the most infamous examples of this type of attack is the SolarWinds supply chain attack. Attackers infiltrated the development process and inserted malicious code into a software update for a trusted tool, which was then distributed to thousands of organisations. This gave the attackers access to critical systems. 
+
+Mitigation:
+
+- Use hash validation to detect tampering
+- Monitor and test software to ensure the intended behaviour is occurring to find and remediate any security vulnerabilities. 
+- Reduce trust in unverified sources and ensure that strong validation is applied throughout the software delivery cycle. 
+
+***
 ### AO9:2021 Security Logging and Monitoring Failures
 
+Systems are not logging incidents properly. This is risky as it can be difficult to detect that a breach has occurred, if logging is insufficient. Maybe the logs are only stored locally, and it can be simple for an attacker to change the logs and make it look like nothing happened. Maybe there is no warning message in place when suspicious activity is detected. These are all types of logging and monitoring failures.
 
-### ***
+For example, in 2013, attackers gained access to Target's network via a third party. Target failed to log failed login attempts properly, and alerts were not set up, allowing attackers to brute force their way into the network. The stores also failed to monitor their logs for suspicious activity. 
+
+Mitigation:
+- Ensure that logs are comprehensively logged
+- Securely store these log files
+- Create and implement a process where logs are regularly reviewed and analysed to detect possible security incidents. 
+- Use real time automated monitoring systems to detect security incidents.
+
+
+
+
+***
 ### A10:2021 Server Side Request Forgery
 
 
 ***
+### Summary:
